@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroAcademy | แพลตฟอร์มการเรียนรู้ดาราศาสตร์ขั้นสูง</title>
+  <!-- KaTeX for rendering equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Twinkling Starfield Layer -->
+  <canvas id="starfield"></canvas>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside>
+      <div class="brand">
+        <i class="fas fa-meteor brand-icon"></i>
+        <span class="brand-name">AstroAcademy</span>
+      </div>
+      
+      <ul class="nav-menu">
+        <li class="nav-item active" data-target="home">
+          <i class="fas fa-space-shuttle"></i> หน้าหลักบอร์ดเรียน
+        </li>
+        
+        <li class="nav-header">หลักสูตรดาราศาสตร์ (Modules)</li>
+        <li class="nav-item" data-target="module-1">
+          <i class="fas fa-globe"></i> M1: พิกัดทรงกลมฟ้า
+        </li>
+        <li class="nav-item" data-target="module-2">
+          <i class="fas fa-orbit"></i> M2: กลศาสตร์สุริยะ
+        </li>
+        <li class="nav-item" data-target="module-3">
+          <i class="fas fa-atom"></i> M3: วิวัฒนาการดาวฤกษ์
+        </li>
+        <li class="nav-item" data-target="module-4">
+          <i class="fas fa-infinity"></i> M4: จักรวาลวิทยา
+        </li>
+        
+        <li class="nav-header">ปฏิบัติการ & วัดผล</li>
+        <li class="nav-item" data-target="gravity-playground">
+          <i class="fas fa-calculator"></i> โปรเจกต์ย่อย: แรงโน้มถ่วง
+        </li>
+        <li class="nav-item" data-target="quiz-system">
+          <i class="fas fa-tasks"></i> คลังข้อสอบ Bloom's
+        </li>
+      </ul>
+      
+      <div class="nav-footer">
+        <div class="user-badge">
+          <div class="user-avatar">Y4</div>
+          <div class="user-info">
+            <span class="user-name">นักศึกษาชั้นปีที่ 4</span>
+            <span class="user-role">รายวิชาดาราศาสตร์เชิงคำนวณ</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main>
+      
+      <!-- SECTION: HOME / INTRO -->
+      <section id="home" class="content-section active">
+        <h1>Advanced Astronomy & Astrophysics</h1>
+        <p class="subtitle">แพลตฟอร์มการเรียนรู้วิทยาศาสตร์ดาราศาสตร์ระดับปริญญาตรี ปีที่ 4 (Observer-Centric & Orbital Simulation Approach)</p>
+        
+        <div class="card">
+          <h2><i class="fas fa-rocket"></i> ยินดีต้อนรับสู่อภิมหาจักรวาลดาราศาสตร์เชิงคำนวณ</h2>
+          <p>
+            หลักสูตรนี้จัดทำขึ้นโดยเน้นการทำความเข้าใจฟิสิกส์ดาราศาสตร์ (Astrophysics) ผ่านการจำลองเชิงคณิตศาสตร์ (Computational Simulation) และการวิเคราะห์โครงสร้างข้อมูล เพื่อเสริมสร้างทักษะการเรียนรู้ตามอนุกรมวิธานของบลูม <strong>(Bloom's Taxonomy)</strong> ตั้งแต่ระดับพื้นฐาน <em>(ความจำ-ความเข้าใจ)</em> ไปจนถึงขั้นสูง <em>(การวิเคราะห์ ประเมินค่า และการสร้างสรรค์โปรแกรมคำนวณ)</em>
+          </p>
+          <p>
+            ในฐานะนักพัฒนาโปรแกรมหรือนักฟิสิกส์ คุณจะได้เรียนรู้ความเชื่อมโยงระหว่างสมการฟิสิกส์ดาราศาสตร์กับโค้ดคอมพิวเตอร์ที่ใช้ประมวลผลตำแหน่งดาวเคราะห์ โครงสร้างของดวงดาว และความลึกลับของขอบเอกภพ
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3><i class="fas fa-laptop-code"></i> โครงสร้างจำลองแบบตอบโต้</h3>
+            <p>ทุกโมดูลบทเรียนติดตั้งเครื่องมือคำนวณและโปรแกรมจำลองแบบ Real-Time Canvas ซึ่งช่วยให้เห็นพฤติกรรมของกฎทางกายภาพแบบโต้ตอบได้ในทันที</p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-graduation-cap"></i> แบบประเมินตามกรอบ Bloom's</h3>
+            <p>ท้าทายตนเองผ่านระบบคลังข้อสอบแบบแบ่งระดับความสามารถ 6 ขั้น ตั้งแต่ระดับความจำข้อมูลพิกัด ไปจนถึง sandbox ให้เขียนโค้ดคำนวณแรงโน้มถ่วง</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: MODULE 1 -->
+      <section id="module-1" class="content-section">
+        <span class="badge badge-bloom-remember">Module 1 (จำ - เข้าใจ)</span>
+        <h1>ทรงกลมฟ้าและพิกัดดาราศาสตร์</h1>
+        <p class="subtitle">Celestial Sphere & Coordinates</p>
+        
+        <div class="card">
+          <h2><i class="fas fa-compass"></i> ทรงกลมฟ้า (Celestial Sphere)</h2>
+          <p>
+            เนื่องจากเราอยู่ในตำแหน่งผู้สังเกตบนโลกและระยะห่างของเทหวัตถุอวกาศอยู่ห่างไกลมหาศาล ทางดาราศาสตร์จึงสร้างแบบจำลองจินตนาการที่มีโลกเป็นศูนย์กลางร่วมกันขึ้นมา เรียกว่า <strong>ทรงกลมฟ้า (Celestial Sphere)</strong> โดยจินตนาการว่าวัตถุท้องฟ้าทั้งหมดเกาะอยู่บนผิวของทรงกลมที่ไม่มีสิ้นสุดนี้
+          </p>
+          <p><strong>จุดสำคัญในระบบอ้างอิง:</strong></p>
+          <ul>
+            <li><strong>จุดเหนือศีรษะ (Zenith):</strong> จุดบนทรงกลมฟ้าที่อยู่ตั้งฉากตรงกับศีรษะของผู้สังเกตพอดี (ทำมุม $90^\circ$ กับเส้นขอบฟ้า)</li>
+            <li><strong>เส้นขอบฟ้า (Horizon):</strong> แนวเส้นวงกลมใหญ่ที่แบ่งฟ้าออกเป็นซีกฟ้าเหนือและซีกฟ้าใต้ ทำมุม $0^\circ$ ในระนาบระดับสายตา</li>
+            <li><strong>เส้นเมอริเดียน (Meridian):</strong> เส้นวงกลมใหญ่บนทรงกลมฟ้าที่ลากผ่านจุดทิศเหนือ จุดเหนือศีรษะ (Zenith) จุดทิศใต้ และจุดใต้เท้า (Nadir) พอดี แบ่งท้องฟ้าออกเป็นฝั่งตะวันออกและฝั่งตะวันตก</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2><i class="fas fa-chart-pie"></i> ระบบพิกัดขอบฟ้า (Alt-Azimuth System)</h2>
+          <p>
+            ระบบพิกัดขอบฟ้าอ้างอิงตำแหน่งของวัตถุโดยยึดตัวผู้สังเกตเป็นศูนย์กลาง (Observer-centric) ประกอบด้วยพิกัด 2 มุมหลัก:
+          </p>
+          <ul>
+            <li><strong>มุมทิศ (Azimuth - $A$):</strong> วัดจากทิศเหนืออ้างอิง ($0^\circ$) วนตามเข็มนาฬิกาไปยังทิศตะวันออก ($90^\circ$), ทิศใต้ ($180^\circ$), ทิศตะวันตก ($270^\circ$) ไปจนถึงครบรอบ ($360^\circ$)</li>
+            <li><strong>มุมเงย (Altitude - $a$):</strong> วัดมุมในแนวตั้งฉากขึ้นจากเส้นขอบฟ้า ($0^\circ$) สู่จุดยอดฟ้า ($+90^\circ$) หากอยู่ใต้เส้นขอบฟ้าจะเป็นค่าลบ (ถึง $-90^\circ$)</li>
+          </ul>
+          
+          <div class="developer-note">
+            <h4><i class="fas fa-code-branch"></i> Developer's Note (มุมมองนักพัฒนา)</h4>
+            <p>
+              ระบบพิกัดขอบฟ้านี้ เปรียบเสมือนระบบพิกัดแบบหน้าจอคอมพิวเตอร์ ที่มุมมองและขนาดเฟรมเปลี่ยนแปลงไปตามพิกัดสถานที่ของผู้ใช้และเวลาของระบบ (Time and Location dependent) ค่าของมันไม่มีเสถียรภาพถาวร ต่างจากระบบพิกัดศูนย์สูตรฟ้า (Equatorial Coordinates: RA, Dec) ซึ่งเปรียบได้กับพิกัด Global Coordinate บนระบบฐานข้อมูล
+            </p>
+          </div>
+          
+          <div class="math-block">
+            <strong>สมการแปลงพิกัดจากระบบศูนย์สูตร (ชั่วโมงมุม $H$, เดคลิเนชัน $\delta$) เป็นขอบฟ้า (เงย $a$, ทิศ $A$) ที่ละติจูด $\phi$:</strong>
+            $$\sin(a) = \sin(\delta)\sin(\phi) + \cos(\delta)\cos(\phi)\cos(H)$$
+            $$\cos(A) = \frac{\sin(\delta) - \sin(a)\sin(\phi)}{\cos(a)\cos(\phi)}$$
+          </div>
+        </div>
+
+        <!-- Coordinates Simulator -->
+        <div class="card">
+          <h2><i class="fas fa-crosshairs"></i> เครื่องจำลองพิกัดขอบฟ้า (Celestial Spherical Projection)</h2>
+          <p>ปรับละติจูดของผู้สังเกตและพิกัดตำแหน่งเพื่อดูการเคลื่อนตัวจำลองบนระบบทรงกลมแบบสามมิติ</p>
+          
+          <div class="simulator-panel">
+            <div class="canvas-container">
+              <div class="star-canvas-overlay">Horizontal projection system</div>
+              <canvas id="celestial-canvas"></canvas>
+            </div>
+            
+            <div class="controls-container">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>ละติจูดผู้สังเกต ($\phi$)</span>
+                  <span id="val-lat-label" class="control-value">15°</span>
+                </div>
+                <input type="range" id="obs-lat" min="-90" max="90" value="15" oninput="document.getElementById('val-lat-label').innerText = this.value + '°'">
+              </div>
+              
+              <div class="control-group">
+                <div class="control-label">
+                  <span>เดคลิเนชันดาว ($\delta$)</span>
+                  <span id="val-dec-label" class="control-value">20°</span>
+                </div>
+                <input type="range" id="star-dec" min="-90" max="90" value="20" oninput="document.getElementById('val-dec-label').innerText = this.value + '°'">
+              </div>
+              
+              <div class="control-group">
+                <div class="control-label">
+                  <span>ชั่วโมงมุม (Hour Angle - $H$)</span>
+                  <span id="val-ha-label" class="control-value">45°</span>
+                </div>
+                <input type="range" id="star-ha" min="0" max="360" value="45" oninput="document.getElementById('val-ha-label').innerText = this.value + '°'">
+              </div>
+              
+              <div style="border-top: 1px solid var(--border-glass); padding-top: 1rem; margin-top: 0.5rem;">
+                <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">ผลลัพธ์การแปลงพิกัด (Output Alt-Az):</p>
+                <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.9rem;">
+                  <span>มุมทิศ (Azimuth):</span>
+                  <span id="val-az" class="highlight-text">0.0°</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.9rem; margin-top: 0.5rem;">
+                  <span>มุมเงย (Altitude):</span>
+                  <span id="val-alt" class="highlight-text">0.0°</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: MODULE 2 -->
+      <section id="module-2" class="content-section">
+        <span class="badge badge-bloom-understand">Module 2 (เข้าใจ - ประยุกต์ใช้)</span>
+        <h1>ระบบสุริยะและกลศาสตร์ท้องฟ้า</h1>
+        <p class="subtitle">Solar System & Celestial Mechanics</p>
+        
+        <div class="card">
+          <h2><i class="fas fa-sun"></i> โครงสร้างระบบสุริยะ (Solar System Architecture)</h2>
+          <p>
+            ระบบสุริยะจัดแบ่งกลุ่มวัตถุตามหลักทฤษฎีกำเนิดก๊าซและฝุ่นสุริยะเนบิวลา:
+          </p>
+          <ul>
+            <li><strong>ดาวเคราะห์หิน (Terrestrial Planets):</strong> ดาวพุธ ดาวศุกร์ โลก ดาวอังคาร มีพื้นผิวแข็งเป็นสารประกอบซิลิเกต ความหนาแน่นสูง</li>
+            <li><strong>ดาวเคราะห์แก๊สยักษ์ (Gas Giants):</strong> ดาวพฤหัสบดี ดาวเสาร์ ดาวยูเรนัส ดาวเนปจูน องค์ประกอบส่วนใหญ่เป็นก๊าซไฮโดรเจน ฮีเลียม และแอมโมเนียแช่แข็ง</li>
+            <li><strong>วัตถุขนาดเล็ก (Small Bodies):</strong> แถบดาวเคราะห์น้อย (Asteroid Belt) อยู่ระหว่างดาวอังคารกับดาวพฤหัสบดี และกลุ่มดาวหางน้ำแข็งในแถบไคเปอร์และเมฆออร์ต</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2><i class="fas fa-circle-notch"></i> กฎของเคปเลอร์ (Kepler's Laws)</h2>
+          <p>
+            โยฮันเนส เคปเลอร์ ได้ใช้ข้อมูลสังเกตการณ์ที่ละเอียดและสรุปกลศาสตร์โคจรออกเป็น 3 ข้อสำคัญ:
+          </p>
+          <ol>
+            <li><strong>กฎข้อที่ 1 (กฎวงรี):</strong> ดาวเคราะห์โคจรเป็นรูปวงรี (Ellipse) โดยมีดวงอาทิตย์ตั้งอยู่ที่จุดโฟกัสหนึ่งของวงรี</li>
+            <li><strong>กฎข้อที่ 2 (กฎพื้นที่เท่ากัน):</strong> เส้นรัศมีจากดวงอาทิตย์ลากไปยังดาวเคราะห์จะกวาดพื้นที่ได้ขนาดเท่ากันในช่วงเวลาที่เท่ากัน นั่นหมายความว่าดาวเคราะห์จะเคลื่อนที่เร็วที่สุดเมื่อเข้าใกล้ดวงอาทิตย์ (Perihelion) และเคลื่อนที่ช้าที่สุดเมื่อออกห่างที่สุด (Aphelion)</li>
+            <li><strong>กฎข้อที่ 3 (กฎฮาร์มอนิก):</strong> กำลังสองของคาบการโคจรรอบดวงอาทิตย์ ($T^2$) แปรผันตรงกับกำลังสามของระยะห่างเฉลี่ยจากดวงอาทิตย์ ($a^3$) </li>
+          </ol>
+
+          <div class="math-block">
+            <strong>ความสัมพันธ์ทางคณิตศาสตร์แบบปกติ:</strong>
+            $$T^2 = a^3 \quad (\text{เมื่อ } T \text{ มีหน่วยเป็นปีโลก และ } a \text{ มีหน่วยเป็น AU})$$
+            <strong>และเมื่อวิเคราะห์ด้วยกฎแรงโน้มถ่วงสากลของนิวตัน:</strong>
+            $$T^2 = \frac{4\pi^2}{G(M_\odot + m)} a^3$$
+          </div>
+        </div>
+
+        <!-- Orbit simulation and JS Keplerian solver -->
+        <div class="card">
+          <h2><i class="fas fa-sync-alt"></i> เครื่องคำนวณโคจรและหาตำแหน่งดาวเคราะห์</h2>
+          <p>คำนวณคาบโคจรและสเกลระยะห่างของดาวเคราะห์ พร้อมทั้งดูการกวาดพื้นที่ของวงรีด้วยความเร็วสัมพัทธ์</p>
+          
+          <div class="simulator-panel">
+            <div class="canvas-container">
+              <div class="star-canvas-overlay">Keplerian Orbital Engine</div>
+              <canvas id="orbit-canvas"></canvas>
+            </div>
+            
+            <div class="controls-container">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>กึ่งแกนเอก (Semi-major axis $a$ - AU)</span>
+                  <span id="val-a-label" class="control-value">1.52 AU</span>
+                </div>
+                <input type="range" id="orb-a" min="0.5" max="3.0" step="0.05" value="1.52" oninput="document.getElementById('val-a-label').innerText = parseFloat(this.value).toFixed(2) + ' AU'">
+              </div>
+              
+              <div class="control-group">
+                <div class="control-label">
+                  <span>ความรีวงรี (Eccentricity $e$)</span>
+                  <span id="val-e-label" class="control-value">0.09</span>
+                </div>
+                <input type="range" id="orb-e" min="0.0" max="0.75" step="0.01" value="0.09" oninput="document.getElementById('val-e-label').innerText = parseFloat(this.value).toFixed(2)">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>ความเร็วจำลอง (Simulation Speed)</span>
+                  <span id="val-speed-label" class="control-value">1.0x</span>
+                </div>
+                <input type="range" id="orb-speed" min="0.1" max="4.0" step="0.1" value="1.0" oninput="document.getElementById('val-speed-label').innerText = parseFloat(this.value).toFixed(1) + 'x'">
+              </div>
+              
+              <button id="orb-play" class="btn-control btn-primary"><i class="fas fa-pause"></i> หยุดชั่วคราว</button>
+
+              <div style="border-top: 1px solid var(--border-glass); padding-top: 1rem; margin-top: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.9rem;">
+                  <span>คาบการโคจร (Period $T$):</span>
+                  <span id="val-period" class="highlight-text">1.87 ปีโลก</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kepler Newton-Raphson Solver Code block -->
+        <div class="card">
+          <h2><i class="fas fa-code"></i> การเขียนโค้ดแก้สมการเคปเลอร์เชิงตัวเลข (Numerical Methods)</h2>
+          <p>
+            สมการหาตำแหน่งดาวเคราะห์ตามเวลาต้องการหาค่า Eccentric Anomaly ($E$) จากสมการอดิศัย (Transcendental Equation) $M = E - e \sin E$ ซึ่งไม่มีรูปผลลัพธ์ทั่วไป จำเป็นต้องแก้สมการด้วยระเบียบวิธีนิวตัน-ราฟสัน (Newton-Raphson Method) ดังตัวอย่างโค้ดจาวาสคริปต์นี้:
+          </p>
+          
+          <div class="code-container">
+            <div class="code-header">
+              <span class="code-lang">JavaScript (ES6)</span>
+              <button class="btn-copy" data-target="code-kepler"><i class="far fa-copy"></i> คัดลอก</button>
+            </div>
+            <pre><code id="code-kepler"><span class="code-comment">// คลาสคำนวณหาคาบและตำแหน่งพิกัดดาวเคราะห์</span>
+<span class="code-kw">function</span> <span class="code-fn">calculateOrbitPeriod</span>(semiMajorAxis) {
+  <span class="code-comment">// กฎข้อ 3 ของเคปเลอร์ T^2 = a^3</span>
+  <span class="code-kw">return</span> Math.pow(semiMajorAxis, <span class="code-num">1.5</span>);
+}
+
+<span class="code-kw">function</span> <span class="code-fn">solveKeplerEquation</span>(M, eccentricity) {
+  <span class="code-kw">let</span> E = M; <span class="code-comment">// เริ่มต้นด้วยมุม Mean Anomaly</span>
+  <span class="code-kw">const</span> tolerance = <span class="code-num">1e-6</span>;
+  
+  <span class="code-comment">// Newton-Raphson iteration: E_new = E - f(E)/f'(E)</span>
+  <span class="code-kw">for</span> (<span class="code-kw">let</span> i = <span class="code-num">0</span>; i < <span class="code-num">100</span>; i++) {
+    <span class="code-kw">let</span> f_E = E - eccentricity * Math.sin(E) - M;
+    <span class="code-kw">let</span> df_E = <span class="code-num">1</span> - eccentricity * Math.cos(E);
+    <span class="code-kw">let</span> delta = f_E / df_E;
+    E -= delta;
+    <span class="code-kw">if</span> (Math.abs(delta) < tolerance) <span class="code-kw">break</span>;
+  }
+  <span class="code-kw">return</span> E;
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: MODULE 3 -->
+      <section id="module-3" class="content-section">
+        <span class="badge badge-bloom-analyze">Module 3 (วิเคราะห์)</span>
+        <h1>วิวัฒนาการของดวงดาว</h1>
+        <p class="subtitle">Stellar Evolution</p>
+        
+        <div class="card">
+          <h2><i class="fas fa-fire-alt"></i> จุดกำเนิดดาวฤกษ์ (Nebula Origin)</h2>
+          <p>
+            ดาวฤกษ์เกิดจากการรวมตัวของกลุ่มเมฆฝุ่นและแก๊สขนาดมหึมาในอวกาศเรียกว่า <strong>เนบิวลา (Nebula)</strong> เมื่อมวลยุบตัวลงภายใต้แรงโน้มถ่วงของตนเอง แกนกลางจะมีอุณหภูมิและความดันสูงขึ้นจนเกิดปฏิกิริยานิวเคลียร์ฟิวชันไฮโดรเจนกลายเป็นฮีเลียม เข้าสู่ช่วงสมดุลอุทกสถิต (Hydrostatic Equilibrium)
+          </p>
+        </div>
+
+        <div class="card">
+          <h2><i class="fas fa-cubes"></i> แผนภาพ Hertzsprung-Russell (H-R Diagram)</h2>
+          <p>
+            แผนภาพ H-R คือกราฟความสัมพันธ์ระหว่าง <strong>อุณหภูมิผิวของดาว (Spectral Type: O, B, A, F, G, K, M)</strong> บนแกนนอน (เรียงจากร้อนสุดซ้ายไปเย็นสุดขวา) และ <strong>กำลังส่องสว่างสัมบูรณ์ (Luminosity)</strong> บนแกนตั้ง (เรียงจากน้อยสุดล่างไปมากสุดบน) ดาวส่วนใหญ่ใช้เวลา 90% ของวิถีชีวิตอยู่บน แถบลำดับหลัก (Main Sequence) ก่อนจะวิวัฒนาการออกไปตามมวลตั้งต้น
+          </p>
+        </div>
+
+        <!-- Evolutionary tracks simulator and HR diagram -->
+        <div class="card">
+          <h2><i class="fas fa-project-diagram"></i> เครื่องวาดเส้นทางวิวัฒนาการของดาวฤกษ์บนแผนภาพ H-R</h2>
+          <p>เลือกมวลเริ่มต้นของดาวฤกษ์ (เทียบกับดวงอาทิตย์ $M_\odot$) เพื่อจำลองแทร็กวิวัฒนาการและจุดจบของดาว</p>
+          
+          <div class="simulator-panel">
+            <div class="canvas-container">
+              <div class="star-canvas-overlay">H-R Diagram Evolutionary Track</div>
+              <canvas id="hr-canvas"></canvas>
+            </div>
+            
+            <div class="controls-container">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>มวลตั้งต้นของดาว ($M / M_\odot$)</span>
+                  <span id="val-mass-label" class="control-value">1.0 M☉</span>
+                </div>
+                <input type="range" id="stellar-mass" min="0.2" max="45.0" step="0.1" value="1.0" oninput="document.getElementById('val-mass-label').innerText = parseFloat(this.value).toFixed(1) + ' M☉'">
+              </div>
+              
+              <div style="border-top: 1px solid var(--border-glass); padding-top: 1rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                <div>
+                  <span style="font-size: 0.85rem; color: var(--text-secondary);">อายุขัยบนแถบลำดับหลัก (MS Lifespan):</span>
+                  <div id="val-lifetime" class="highlight-text" style="font-size: 1.05rem; font-weight: bold; font-family: var(--font-mono); margin-top: 0.25rem;">10.0 พันล้านปี</div>
+                </div>
+                <div>
+                  <span style="font-size: 0.85rem; color: var(--text-secondary);">จุดจบและวัตถุปลายทาง (Remnant):</span>
+                  <div id="val-fate" class="highlight-text" style="font-size: 0.95rem; font-weight: bold; margin-top: 0.25rem; line-height: 1.4;">ดาวแคระขาวคาร์บอน-ออกซิเจน</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-title-pink">
+          <h2><i class="fas fa-skull-crossbones"></i> ตารางวิเคราะห์จุดจบของดาวฤกษ์ตามระดับมวลตั้งต้น</h2>
+          <p>ตารางวิวัฒนาการวิเคราะห์เชิงเปรียบเทียบปลายทางของดาวฤกษ์ตามค่าจำกัดชานดราเซกฮาร์ (Chandrasekhar Limit) และจุดจบ:</p>
+          
+          <table>
+            <thead>
+              <tr>
+                <th>ช่วงมวลของดาวฤกษ์ ($M_\odot$)</th>
+                <th>ลำดับขั้นตอนวิวัฒนาการสุดท้าย</th>
+                <th>วัตถุซากแกนกลางปลายทาง (Remnant)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>มวลน้อยถึงปานกลาง ($M < 8 M_\odot$)</td>
+                <td>ยักษ์แดง (Red Giant) &rarr; พองตัวออกเป็น เนบิวลาดาวเคราะห์</td>
+                <td style="color: var(--color-cyan);">ดาวแคระขาว (White Dwarf)</td>
+              </tr>
+              <tr>
+                <td>มวลมาก ($8 M_\odot \le M < 20 M_\odot$)</td>
+                <td>ยักษ์ใหญ่แดง (Red Supergiant) &rarr; เกิดแกนเหล็กฟิวชัน &rarr; ระเบิดซูเปอร์โนวา</td>
+                <td style="color: var(--color-yellow);">ดาวนิวตรอน (Neutron Star)</td>
+              </tr>
+              <tr>
+                <td>มวลมหึมา ($M \ge 20 M_\odot$)</td>
+                <td>ยักษ์ใหญ่แดง/วูลฟ์-ราเยท์ &rarr; ยุบตัวระดับแกนกลางต้านทานนิวตรอนไม่อยู่ &rarr; ซูเปอร์โนวา</td>
+                <td style="color: var(--color-pink);">หลุมดำ (Black Hole)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION: MODULE 4 -->
+      <section id="module-4" class="content-section">
+        <span class="badge badge-bloom-evaluate">Module 4 (ประเมินค่า - สร้างสรรค์)</span>
+        <h1>จักรวาลวิทยาและเทคโนโลยีอวกาศ</h1>
+        <p class="subtitle">Cosmology & Space Technology</p>
+        
+        <div class="card">
+          <h2><i class="fas fa-chart-line"></i> กฎของฮับเบิลและการขยายตัวของเอกภพ</h2>
+          <p>
+            ในปี 1929 เอ็ดวิน ฮับเบิล ได้ค้นพบว่า กาแล็กซีส่วนใหญ่ที่อยู่ห่างไกลจากเรากำลังเคลื่อนตัวถอยห่างจากโลกด้วยความเร็วเชิงรัศมี ($v$) ที่แปรผันตรงกับระยะห่าง ($d$) ซึ่งนำไปสู่การอนุมานทฤษฎีบิ๊กแบง (Big Bang Cosmology)
+          </p>
+          
+          <div class="math-block">
+            <strong>สมการกฎของฮับเบิล:</strong>
+            $$v = H_0 \cdot d$$
+            $$\text{เมื่อ } H_0 \approx 70 \text{ km/s/Mpc (ค่าคงที่ฮับเบิล), } v \text{ คือความเร็วถอยห่าง (km/s) และ } d \text{ คือระยะห่าง (Mpc)}$$
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><i class="fas fa-wave-square"></i> การเลื่อนทางแดงของแสง (Redshift)</h2>
+          <p>
+            เมื่อกาแล็กซีเคลื่อนที่ห่างออกไปจากผู้สังเกต คลื่นแสงที่เดินทางมาหาเราจะถูกยืดความยาวคลื่นออกไปให้ยาวขึ้น เรียกว่า <strong>การเลื่อนทางแดง (Redshift - $z$)</strong>
+          </p>
+          
+          <div class="math-block">
+            <strong>ความสัมพันธ์ของความยาวคลื่นปกติเทียบกับความยาวคลื่นที่สังเกตได้:</strong>
+            $$z = \frac{\Delta\lambda}{\lambda_0} = \frac{\lambda_{\text{observed}} - \lambda_0}{\lambda_0}$$
+            <strong>และเมื่อวิเคราะห์ด้วยสัมพัทธภาพพิเศษสำหรับการเคลื่อนที่เชิงรังสี:</strong>
+            $$z = \sqrt{\frac{1 + v/c}{1 - v/c}} - 1$$
+          </div>
+        </div>
+
+        <!-- Redshift simulator -->
+        <div class="card">
+          <h2><i class="fas fa-sliders-h"></i> เครื่องจำลองการเลื่อนแถบสเปกตรัม (Redshift Doppler Shifter)</h2>
+          <p>เลื่อนแถบ Redshift เพื่อดูแถบสเปกตรัมสารประกอบไฮโดรเจนถูกยืดออกไปยังทิศสีแดง และคำนวณหาระยะทางความเร็วถอยห่าง</p>
+          
+          <div class="simulator-panel">
+            <div class="canvas-container" style="min-height: 200px;">
+              <canvas id="redshift-canvas"></canvas>
+            </div>
+            
+            <div class="controls-container">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>ค่าเรดชิฟต์ ($z$)</span>
+                  <span id="val-z-label" class="control-value">0.15</span>
+                </div>
+                <input type="range" id="cosmo-z" min="0.0" max="1.5" step="0.02" value="0.15" oninput="document.getElementById('val-z-label').innerText = parseFloat(this.value).toFixed(2)">
+              </div>
+              
+              <div style="border-top: 1px solid var(--border-glass); padding-top: 1rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.85rem;">
+                <div style="display: flex; justify-content: space-between;">
+                  <span>ความเร็วถอยห่าง ($v$):</span>
+                  <span id="val-cosmo-v" class="highlight-text">0 กม./วินาที</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 0.25rem;">
+                  <span>ระยะห่างสัมบูรณ์ ($d$):</span>
+                  <span id="val-cosmo-d" class="highlight-text">0 Mpc</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 0.25rem;">
+                  <span>ตัวคูณมาตราเอกภพ ($a(t)$):</span>
+                  <span id="val-cosmo-a" class="highlight-text">1.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><i class="fas fa-satellite"></i> เทคโนโลยีอวกาศ (Space Technology)</h2>
+          <p>
+            การสังเกตการณ์ในอดีตถูกจำกัดด้วยการบดบังของชั้นบรรยากาศโลก ปัจจุบันมนุษยชาติจึงใช้กล้องโทรทรรศน์อวกาศช่วงคลื่นจำเพาะ:
+          </p>
+          <ul>
+            <li><strong>กล้องโทรทรรศน์อวกาศฮับเบิล (Hubble Space Telescope - HST):</strong> สังเกตการณ์หลักในย่านแสงที่ตามองเห็น (Visible) และอัลตราไวโอเลต (UV)</li>
+            <li><strong>กล้องโทรทรรศน์อวกาศเจมส์ เวบบ์ (James Webb Space Telescope - JWST):</strong> สังเกตการณ์เฉพาะในย่านรังสีอินฟราเรด (Infrared) เพื่อค้นหากาแล็กซีแรกเริ่มที่ห่างไกลซึ่งแสงถูกเลื่อนทางแดงยืดขยายจนไปอยู่ในย่านอินฟราเรดทั้งหมด</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION: GRAVITY PLAYGROUND (MINI-PROJECT) -->
+      <section id="gravity-playground" class="content-section">
+        <span class="badge badge-bloom-create">Mini-Project Sandbox (ระดับการสร้างสรรค์)</span>
+        <h1>เครื่องคำนวณน้ำหนักบนดาวเคราะห์ในระบบสุริยะ</h1>
+        <p class="subtitle">Planet Weight & Gravity Falling-Body Simulator</p>
+        
+        <div class="card">
+          <h2><i class="fas fa-tasks"></i> รายละเอียดงานโปรเจกต์ย่อยสำหรับนักศึกษา</h2>
+          <p>
+            <strong>โจทย์คำสั่งงาน:</strong> พัฒนาโปรแกรมเว็บที่ให้นักศึกษาป้อนค่าน้ำหนักของตนเองบนโลก จากนั้นจำลองหาค่าน้ำหนักบนดวงดาวที่มีค่าแรงโน้มถ่วงต่างกัน (ดวงจันทร์, ดาวอังคาร, และดาวพฤหัสบดี) พร้อมแสดงภาพการจำลองความเร่งการตกวัตถุภายใต้สนามแรงโน้มถ่วงนั้นๆ ในเชิงฟิสิกส์
+          </p>
+        </div>
+
+        <!-- Simulator box -->
+        <div id="gravity-playground-box" class="card">
+          <h2><i class="fas fa-play"></i> สภาพแวดล้อมรันจำลองการตกเชิงฟิสิกส์ (Live Simulation Environment)</h2>
+          <p>ทดสอบป้อนค่าน้ำหนักเพื่อดูผลแรงดึงดูดจำลองสัมพัทธ์:</p>
+          
+          <div class="simulator-panel">
+            <div id="gravity-canvas-container" class="canvas-container" style="min-height: 190px;">
+              <canvas id="gravity-canvas"></canvas>
+            </div>
+            
+            <div class="controls-container">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>น้ำหนักตัวของคุณบนโลก (กิโลกรัม)</span>
+                </div>
+                <input type="number" id="user-weight" style="width: 100%; height: 38px; border-radius: 8px; border: 1px solid var(--border-glass); background: rgba(0,0,0,0.3); padding: 0.5rem; color: #fff; font-family: var(--font-mono); font-size: 0.95rem;" value="65">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>เลือกดวงดาวปลายทาง</span>
+                </div>
+                <select id="planet-selector" style="width: 100%; height: 38px; border-radius: 8px; border: 1px solid var(--border-glass); background: rgba(10,10,25,0.9); padding: 0.5rem; color: #fff; font-family: var(--font-title); font-size: 0.95rem; outline: none; cursor: pointer;">
+                  <option value="moon">ดวงจันทร์ (Moon)</option>
+                  <option value="mars" selected>ดาวอังคาร (Mars)</option>
+                  <option value="jupiter">ดาวพฤหัสบดี (Jupiter)</option>
+                  <option value="earth">โลก (Earth)</option>
+                </select>
+              </div>
+              
+              <button id="btn-drop-ball" class="btn-control btn-primary" style="margin-top: 0.5rem;"><i class="fas fa-play"></i> ปล่อยวัตถุตกแบบเสรี (Free Fall)</button>
+            </div>
+          </div>
+          
+          <div class="grid-2" style="margin-top: 1.5rem;">
+            <div style="background: rgba(255,255,255,0.02); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+              <span style="font-size: 0.85rem; color: var(--text-secondary);">น้ำหนักของคุณบนดาวดวงนั้น:</span>
+              <div id="calc-weight" class="highlight-text" style="font-size: 1.5rem; font-weight: bold; font-family: var(--font-mono); margin-top: 0.25rem;">0.00 kg</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+              <span style="font-size: 0.85rem; color: var(--text-secondary);">แรงโน้มถ่วงผิว ($g$):</span>
+              <div id="calc-gravity" class="highlight-text" style="font-size: 1.5rem; font-weight: bold; font-family: var(--font-mono); margin-top: 0.25rem;">0.00 m/s²</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">
+                คิดเป็น <span id="calc-ratio">0.00</span> เท่าของแรงโน้มถ่วงโลก
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: QUIZ SYSTEM -->
+      <section id="quiz-system" class="content-section">
+        <h1>แบบทดสอบวัดระดับดาราศาสตร์ตามอนุกรมวิธานของบลูม</h1>
+        <p class="subtitle">Bloom's Taxonomy Astronomy Assessment Wizard</p>
+        
+        <div class="quiz-container">
+          <div class="quiz-progress-bar">
+            <div id="quiz-progress" class="quiz-progress-fill"></div>
+          </div>
+          
+          <!-- Inner dynamic containers loaded by quiz.js -->
+          <div id="question-box"></div>
+          <div id="results-box" style="display: none;"></div>
+          
+          <div class="quiz-action-bar">
+            <button id="btn-prev" class="btn-control"><i class="fas fa-arrow-left"></i> ย้อนกลับ</button>
+            <button id="btn-next" class="btn-control">ถัดไป <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+  </div>
+
+  <!-- MathJax Configuration & Auto-Render call -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '\\[', right: '\\]', display: true}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+  <!-- Load simulation, quiz, and main app files -->
+  <script src="simulations.js"></script>
+  <script src="quiz.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
